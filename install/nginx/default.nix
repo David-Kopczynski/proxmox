@@ -13,11 +13,6 @@
     recommendedTlsSettings = true;
     recommendedUwsgiSettings = true;
 
-    # General configuration
-    appendConfig = ''
-      worker_processes auto;
-    '';
-
     # Optimizations and general tweaks
     enableQuicBPF = true;
     proxyTimeout = "7440s";

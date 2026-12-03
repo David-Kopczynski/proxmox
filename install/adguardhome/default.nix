@@ -6,7 +6,7 @@
   services.adguardhome = {
 
     # General configuration
-    host = "127.0.0.1";
+    settings.http.address = "127.0.0.1:3000";
 
     # DNS upstreams
     settings.dns.upstream_dns =
@@ -74,7 +74,7 @@
   services.nginx.virtualHosts."localhost" = {
 
     locations."/" = {
-      proxyPass = "http://${config.services.adguardhome.host}:${toString config.services.adguardhome.port}/";
+      proxyPass = "http://${config.services.adguardhome.settings.http.address}/";
     };
   };
 

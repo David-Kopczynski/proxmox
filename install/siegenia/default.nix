@@ -16,7 +16,7 @@
     openFirewall = true;
 
     # Version
-    package = (import (import ../../npins).nixos-unstable { }).papermcServers.papermc-26_3;
+    package = with pkgs; papermcServers.papermc-26_3;
 
     # Game configuration and tweaks
     jvmOpts = "-Xms4092M -Xmx4092M -XX:+UseG1GC";

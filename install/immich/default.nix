@@ -12,9 +12,6 @@
     mediaLocation = toString /data;
     secretsFile = config.sops.templates."environment".path;
 
-    # TODO remove once 26.11 is out
-    package = (import (import ../../npins).nixos-unstable { }).immich;
-
     # Mail notifications
     settings."notifications"."smtp"."enabled" = true;
     settings."notifications"."smtp" = {

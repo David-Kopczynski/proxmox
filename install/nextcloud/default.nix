@@ -5,7 +5,7 @@
   services.nextcloud.enable = true;
   services.nextcloud = {
 
-    package = pkgs.nextcloud33;
+    package = with pkgs; nextcloud35;
 
     # General configuration
     hostName = domain;
@@ -45,11 +45,6 @@
     # Faster database
     config.dbtype = "pgsql";
     database.createLocally = true;
-
-    # Initial admin password that should be changed after first login
-    config.adminpassFile = builtins.toFile "initial-admin-password" ''
-      NextcloudAdminPassword!
-    '';
   };
 
   # Allow access to service from nginx
