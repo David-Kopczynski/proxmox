@@ -22,7 +22,8 @@
     jvmOpts = "-Xms4092M -Xmx4092M -XX:+UseG1GC";
 
     serverProperties.motd = "Test Minecraft Server";
-    serverProperties.view-distance = 16;
+    serverProperties.difficulty = "normal";
+    serverProperties.view-distance = 32;
     serverProperties.white-list = false;
     serverProperties.enforce-secure-profile = false;
   };
