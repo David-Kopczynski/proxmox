@@ -19,13 +19,14 @@
     package = with pkgs; papermcServers.papermc-26_3;
 
     # Game configuration and tweaks
-    jvmOpts = "-Xms4092M -Xmx4092M -XX:+UseG1GC";
+    jvmOpts = "-Xms4G -Xmx4G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+DisableExplicitGC";
 
-    serverProperties.motd = "Test Minecraft Server";
+    serverProperties.motd = "Inoffizieller SIEGENIA MC Server";
     serverProperties.difficulty = "normal";
     serverProperties.view-distance = 32;
     serverProperties.white-list = false;
     serverProperties.enforce-secure-profile = false;
+    serverProperties.level-seed = 2419633;
   };
 
   # Geyser libcrypto.so.3 patch
@@ -55,6 +56,26 @@
 
   networking.firewall.allowedTCPPorts = [ 19132 ] ++ [ 80 ];
   networking.firewall.allowedUDPPorts = [ 19132 ];
+
+  # Enable ACME for Geyser
+  security.acme.acceptTerms = true;
+  security.acme = {
+
+    # General
+    defaults.email = "mail@davidkopczynski.com";
+
+    # Certificate
+    certs.${domain} = {
+      dnsProvider = "cloudflare";
+      group = config.users.users."minecraft".group;
+      credentialFiles."CLOUDFLARE_DNS_API_TOKEN_FILE" = config.sops.secrets."cloudflare/token".path;
+      postRun = ''
+        if [ -p /run/minecraft-server.stdin ]; then
+          echo "geyser reload" > /run/minecraft-server.stdin
+        fi
+      '';
+    };
+  };
 
   # Automatically propagate IP address changes to DNS
   services.ddclient.enable = true;
